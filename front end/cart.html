@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keranjang | MiniStore</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <script>
+      // --- LOGIKA CEK OTENTIKASI (Wajib Login Dulu) ---
+      const token = localStorage.getItem("user_token");
+      if (!token) {
+        // Jika token tidak ada di browser, arahkan ke halaman login
+        window.location.href = "login.html";
+      }
+    </script>
+
+    <nav class="navbar">
+      <div class="logo">MiniStore</div>
+      <div class="menu">
+        <a href="index.html">Produk</a>
+        <a href="cart.html" class="active">Keranjang</a>
+      </div>
+    </nav>
+
+    <main class="container" style="margin-top: 40px">
+      <h2>Keranjang Belanja</h2>
+
+      <div class="cart-container">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th>Harga</th>
+              <th>Jumlah</th>
+              <th>Total</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="cart-items"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" style="text-align: right; font-weight: bold">
+                Total Bayar:
+              </td>
+              <td id="grand-total" style="font-weight: bold; color: #8a368a">
+                Rp 0
+              </td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div style="text-align: right; margin-top: 20px">
+          <button
+            class="btn-add"
+            onclick="checkout()"
+            style="width: 200px; background-color: #8a368a"
+          >
+            Checkout Sekarang
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/cart.js"></script>
+  </body>
+</html>

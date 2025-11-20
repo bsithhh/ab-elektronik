@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Shop | 3-Tier Demo</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <script>
+      // --- LOGIKA CEK OTENTIKASI (Wajib Login Dulu) ---
+      const token = localStorage.getItem("user_token");
+      if (!token) {
+        // Jika token tidak ada di browser, arahkan ke halaman login
+        window.location.href = "login.html";
+      }
+    </script>
+
+    <nav class="navbar">
+      <div class="logo">AB Elektronik</div>
+      <div class="menu">
+        <a href="index.html" class="active">Produk</a>
+        <a href="cart.html">Keranjang <span id="cart-count">(0)</span></a>
+        <a href="login.html" class="btn-login">Login</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>Belanja Kebutuhan Elektronik Anda</h1>
+      <p>Contoh implementasi Presentation Layer.</p>
+    </header>
+
+    <main class="container">
+      <div id="product-list" class="product-grid">
+        <div class="card">
+          <div class="card-img">
+            <img src="img/mouse.jpg" alt="Mouse Gaming Pro" />
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Mouse Gaming X100</h3>
+            <p class="card-price">Rp 550.000</p>
+            <button class="btn-add">Tambah ke Keranjang</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img">
+            <img src="img/mouse.jpg" alt="Keyboard Mekanik RGB" />
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Keyboard Mekanik</h3>
+            <p class="card-price">Rp 1.200.000</p>
+            <button class="btn-add">Tambah ke Keranjang</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

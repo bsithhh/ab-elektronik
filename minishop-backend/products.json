@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Mouse Gaming RGB",
+    "price": 150000,
+    "stock": 50,
+    "image": "mouse.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Mechanical Keyboard",
+    "price": 450000,
+    "stock": 20,
+    "image": "keyboard.jpg"
+  }
+]

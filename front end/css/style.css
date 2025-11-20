@@ -1,0 +1,617 @@
+/* --- Google Fonts --- */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* --- GANTI SELURUH BLOK INI di style.css --- */
+/* --- GANTI SELURUH BLOK INI di style.css --- */
+:root {
+  /* Skema Warna Light Mode (Aesthetic Purple/Violet) */
+
+  /* 1. WARNA BRANDING/UTAMA/CTA - Deep Violet yang profesional */
+  --primary-color: #8a368a;
+  --accent-color: #8a368a;
+
+  /* 2. LATAR BELAKANG UTAMA (Off-White/Creamy dengan rona Ungu halus) */
+  --light-bg: #fafafc;
+
+  /* 3. LATAR BELAKANG KARTU/KOTAK (Putih Murni) */
+  --card-bg: #ffffff;
+
+  /* 4. WARNA TEKS (Dark Grey/Charcoal) */
+  --dark-text: #424242;
+
+  /* 5. GARIS & BAYANGAN */
+  --border-color: #eceff1;
+  --shadow-color: rgba(103, 58, 183, 0.3); /* Bayangan ungu */
+}
+/* ------------------------------------------- */
+/* ------------------------------------------- */
+--------------------------------------- */
+
+/* --- Reset & Base Styles --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--light-bg);
+  color: var(--dark-text);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+a {
+  text-decoration: none;
+  color: var(--primary-color);
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: var(--accent-color);
+}
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* --- Navbar --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: var(--card-bg); /* Background navbar gelap */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); /* Bayangan lebih gelap */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.navbar .logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #424242;
+}
+.navbar .menu a {
+  color: var(--dark-text);
+  margin-left: 25px;
+  font-weight: 500;
+  padding: 5px 0;
+  position: relative;
+}
+.navbar .menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: width 0.3s ease;
+}
+.navbar .menu a.active::after,
+.navbar .menu a:hover::after {
+  width: 100%;
+}
+.navbar .btn-login {
+  color: #424242 !important;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+#cart-count {
+  color: #424242;
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 12px;
+  margin-left: 5px;
+  vertical-align: super;
+}
+
+/* --- Hero Section --- */
+/* --- Hero Section --- */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  /* GANTI BAGIAN INI */
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../img/laptop.png") no-repeat center center;
+  background-size: cover; /* Pastikan gambar menutupi seluruh area hero */
+  color: rgb(255, 255, 255);
+  margin-bottom: 40px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  /* Akhir dari GANTI BAGIAN INI */
+}
+
+/* Pastikan teks tetap kontras jika gambar terlalu terang */
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); /* Tambah bayangan teks agar lebih terbaca */
+}
+.hero p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.4); /* Tambah bayangan teks */
+}
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+.hero p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* --- Container & Grid Layout --- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+h2 {
+  color: var(--dark-text);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 10px; /* Kurangi margin bawah */
+  padding-bottom: 10px; /* Tambahkan padding bawah */
+  text-align: center;
+
+  /* Tambahkan garis pemisah halus di bawah judul */
+  border-bottom: 2px solid var(--border-color);
+}
+h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: var(--accent-color);
+  border-radius: 2px;
+}
+
+.prod.card-imguct-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+.loading {
+  text-align: center;
+  grid-column: 1 / -1;
+  font-size: 1.2rem;
+  color: #777;
+  padding: 30px;
+}
+
+/* --- Product Card --- */
+/* --- Pemolesan Akhir Kartu Produk --- */
+/* ==========================================================
+   PRODUCT CARD (KARTU PRODUK) - VERSI RINGKAS & RAPI
+   ========================================================== */
+
+/* --- 1. Kartu Utama (.card) --- */
+.card {
+  background: var(--card-bg); /* Putih Murni */
+  border-radius: 12px;
+
+  /* Padding bawah minimal (membuat kartu pendek) */
+  padding-bottom: 10px;
+
+  /* Bayangan awal halus */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  /* Efek hover: terangkat dan bayangan lebih dramatis */
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 0 12px var(--shadow-color);
+}
+
+/* --- GANTI BLOK INI di style.css (di bagian .card-img) --- */
+
+/* Pastikan gambar di dalamnya mengisi penuh */
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Penting: agar gambar tidak terdistorsi */
+  border-radius: 12px; /* Ikuti border-radius parent */
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card-img img {
+  transform: scale(1.05); /* Efek zoom halus saat hover */
+}
+
+/* --- 3. Konten Teks & Spasi (.card-content) --- */
+.card-content {
+  /* Padding atas minimal di area teks */
+  padding: 8px 15px 0 15px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Judul Produk */
+/* --- GANTI BLOK INI di style.css (di bagian .card-content) --- */
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--dark-text);
+  margin-bottom: 3px;
+  line-height: 1.3;
+  /* ⬇️ HAPUS: min-height: 2.6em; (Agar kartu bisa lebih pendek jika judulnya pendek) */
+}
+
+.card-price {
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-bottom: 3px; /* Minimal 3px */
+  display: block;
+}
+
+/* Styling untuk teks stok (sekarang menggunakan class .card-stock) */
+.card-stock {
+  font-size: 0.9rem;
+  color: var(--dark-text);
+  opacity: 0.7;
+  margin-bottom: 3px; /* Minimal 3px */
+}
+
+/* Pastikan styling untuk <p> umum tidak menimpa */
+.card-content p {
+  /* Hapus/buat minimal jika ada kode yang berbenturan */
+  margin-bottom: 3px;
+}
+/* --- 4. Tombol "Tambah ke Keranjang" (.btn-add) --- */
+.btn-add {
+  margin-top: auto; /* Mendorong tombol ke bawah kartu */
+  width: 100%;
+  /* Padding minimal untuk memperpendek tinggi tombol */
+  padding: 10px 12px;
+  background: var(--primary-color);
+  color: white; /* Pastikan kontras dengan latar belakang ungu */
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow: 0 4px 15px rgba(103, 58, 183, 0.4);
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-add:hover {
+  background: #5e35b1; /* Ungu lebih gelap */
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(103, 58, 183, 0.5);
+}
+
+/* --- Style Khusus Halaman Keranjang --- */
+
+.cart-container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  margin-top: 30px;
+  margin-bottom: 50px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.cart-container h2 {
+  text-align: left; /* Judul rata kiri */
+  margin-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 15px;
+}
+
+.cart-container h2::after {
+  display: none; /* Hilangkan garis bawah default dari global css */
+}
+
+/* Desain Tabel Modern */
+.cart-table {
+  width: 100%;
+  border-collapse: separate; /* Agar bisa dikasih radius */
+  border-spacing: 0 10px; /* Jarak antar baris */
+  margin-top: 10px;
+}
+
+.cart-table th {
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: #888;
+  padding: 15px;
+  border: none;
+  background: transparent;
+}
+
+.cart-table tbody tr {
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s;
+}
+
+.cart-table tbody tr:hover {
+  transform: scale(1.01); /* Efek zoom dikit saat hover baris */
+  background: #fafafa;
+}
+
+.cart-table td {
+  padding: 20px 15px;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+  font-size: 1rem;
+  color: var(--dark-text);
+}
+
+/* Membuat sisi kiri dan kanan baris tabel melengkung */
+.cart-table td:first-child {
+  border-left: 1px solid #f0f0f0;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  font-weight: 600; /* Nama produk tebal */
+}
+.cart-table td:last-child {
+  border-right: 1px solid #f0f0f0;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  text-align: center;
+}
+
+/* Footer Tabel (Total Harga) */
+.cart-table tfoot td {
+  padding-top: 30px;
+  border: none;
+  font-size: 1.2rem;
+}
+
+#grand-total {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  font-weight: 800;
+}
+
+/* Tombol Hapus (Merah) */
+.btn-danger {
+  background-color: #fff;
+  color: #ff4757;
+  border: 1px solid #ff4757;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-danger:hover {
+  background-color: #ff4757;
+  color: white;
+  box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3);
+}
+
+/* Tombol Checkout (Penting!) */
+.cart-container .btn-add {
+  background: var(--accent-color); /* Warna Oranye */
+  color: rgb(255, 255, 255);
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  border-radius: 50px; /* Tombol bulat lonjong */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.cart-container .btn-add:hover {
+  background: #ff8c00;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(255, 152, 0, 0.3);
+}
+@media (max-width: 600px) {
+  /* Tabel Cart bisa di-scroll ke samping di HP */
+  .cart-container {
+    padding: 15px;
+    overflow-x: auto; /* Scroll horizontal */
+  }
+
+  .cart-table {
+    min-width: 500px; /* Memaksa tabel tetap lebar agar tidak gepeng */
+  }
+
+  /* Tombol checkout full width di HP */
+  .cart-container .div-checkout {
+    text-align: center !important;
+  }
+  .cart-container .btn-add {
+    width: 100%;
+    margin-top: 20px;
+  }
+}
+/* =========================================
+   KHUSUS HALAMAN LOGIN
+   ========================================= */
+
+/* 1. Background Halaman: Gradient Modern */
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #8c9eff 100%);
+  font-family: "Poppins", sans-serif;
+}
+
+/* 2. Kartu Login (Wadah Utama) */
+.login-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 400px; /* Lebar ideal */
+  padding: 40px 35px;
+  border-radius: 20px; /* Sudut lebih bulat */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); /* Efek melayang kuat */
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 3. Tipografi Header */
+.login-card h2 {
+  color: var(--dark-text);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.login-card h2::after {
+  display: none; /* Hilangkan garis bawah default global */
+}
+
+.login-card p.subtitle {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+/* 4. Input Form */
+.form-group {
+  text-align: left; /* Label rata kiri */
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #f0f0f0;
+  border-radius: 10px;
+  font-size: 1rem;
+  background-color: #fafafa;
+  transition: all 0.3s ease;
+}
+
+/* Efek saat user mengetik */
+.form-control:focus {
+  border-color: var(--primary-color);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(63, 81, 181, 0.1); /* Glow biru halus */
+  outline: none;
+}
+
+/* 5. Tombol Login */
+.login-card .btn-add {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: var(--primary-color);
+  margin-top: 10px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(63, 81, 181, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-card .btn-add:hover {
+  transform: translateY(-2px);
+  background: #303f9f;
+  box-shadow: 0 8px 20px rgba(63, 81, 181, 0.4);
+}
+
+/* 6. Link "Kembali" */
+.login-card p {
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.login-card a {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-card a:hover {
+  text-decoration: underline;
+  color: var(--accent-color);
+}
+
+/* Responsif untuk Layar Kecil (HP) */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+    margin: 20px; /* Jarak dari pinggir layar */
+    width: auto;
+  }
+  .login-card h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Styling untuk Gambar di dalam Kartu */
+/* --- GANTI BLOK IMAGE UNTUK FULL-WIDTH SQUARE (1:1) --- */
+
+.card-img {
+  /* Hapus semua height, width, dan margin-bottom dari sini */
+  overflow: hidden;
+  position: relative;
+
+  /* Trik Aspect Ratio 1:1 (Persegi): padding-top 100% dari lebar parent */
+  padding-top: 100%;
+  border-radius: 12px 12px 0 0; /* Melengkung di atas */
+}
+
+/* Wrapper yang memegang gambar */
+.card-img-wrapper {
+  position: absolute; /* Posisikan di atas padding-top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Memastikan gambar mengisi penuh tanpa terdistorsi */
+  border-radius: 12px 12px 0 0;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card-img-wrapper img {
+  transform: scale(1.05); /* Efek zoom halus saat hover */
+}
+
+/* Efek zoom */
+.card:hover .card-img img {
+  transform: scale(1.05);
+}
+/* --- Penataan Grid Produk --- */
+.product-grid {
+  /* Mengatur layout grid untuk menampilkan produk dalam kolom yang responsif */
+  display: grid;
+  /* Gunakan auto-fit untuk mengisi ruang, dengan lebar minimum 280px per kolom */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px; /* Jarak antar kartu (vertical dan horizontal) */
+  margin-top: 20px;
+  margin-bottom: 60px; /* Memberikan ruang di bawah grid */
+}
